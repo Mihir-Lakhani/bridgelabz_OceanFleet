@@ -1,3 +1,7 @@
+/*
+ * Stores vessels and finds them by ID or highest speed.
+ */
+
 package in.mihirlakhani.util;
 
 import in.mihirlakhani.model.Vessel;
@@ -13,6 +17,7 @@ public class VesselUtil {
         vesselList = new ArrayList<>();
     }
 
+    // Search the saved vessels for this ID.
     public Optional<Vessel> getVesselById(String vesselId){
         if (vesselList.isEmpty()){
             return Optional.empty();
@@ -25,10 +30,12 @@ public class VesselUtil {
         return Optional.empty();
     }
 
+    // Add this vessel to the fleet list.
     public void addVesselPerformance(Vessel vessel){
         vesselList.add(vessel);
     }
 
+    // Compare the speeds to find the highest one.
     private Double scanAllForMaxSpeed(){
         Double maxSpeed = 0.0;
 
@@ -42,6 +49,7 @@ public class VesselUtil {
         return maxSpeed;
     }
 
+    // Return every vessel tied for the highest speed.
     public List<Vessel> getHighestAvgSpeedVessels(){
 
         if (vesselList.isEmpty()){
@@ -51,6 +59,7 @@ public class VesselUtil {
 
         List<Vessel> topSpeedVessels = new ArrayList<>();
 
+        // Keep every vessel with the top speed, including ties.
         for (int i = 0; i < vesselList.size(); i++){
             if (vesselList.get(i).getAverageSpeed() == maxSpeed){
                 topSpeedVessels.add(vesselList.get(i));
@@ -60,6 +69,7 @@ public class VesselUtil {
         return topSpeedVessels;
     }
 
+    // Print one vessel's details.
     public void printVesselData(Vessel vessel){
         System.out.println(vessel.getVesselId()+"|"+
                 vessel.getVesselName()+"|"+
@@ -67,6 +77,7 @@ public class VesselUtil {
                 vessel.getAverageSpeed());
     }
 
+    // Print each vessel in the given list.
     public void printVesselListData(List<Vessel> listOfVessels){
 
         if (listOfVessels == null || listOfVessels.isEmpty()){

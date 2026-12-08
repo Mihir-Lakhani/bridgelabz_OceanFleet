@@ -1,3 +1,7 @@
+/*
+ * Reads menu choices and vessel details from the user.
+ */
+
 
 package in.mihirlakhani.ui;
 
@@ -13,6 +17,7 @@ public class UserInterface {
     private Scanner sc = new Scanner(System.in);
     private VesselUtil myVessels = new VesselUtil();
 
+    // Show the menu until the user chooses to exit.
     public void start() {
 
         int choice;
